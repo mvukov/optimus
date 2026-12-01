@@ -73,8 +73,8 @@ def optimus_repositories():
     maybe(
         http_archive,
         name = "stb",
-        sha256 = "1b59a668a789a28a8fd4e01ff1413eec7eaeb28688bafdc66ec7068f4e7095e1",
-        strip_prefix = "stb-d14d46f6b44456eb88beac58cba833a4135d4c89",
-        urls = ["https://github.com/nothings/stb/archive/d14d46f6b44456eb88beac58cba833a4135d4c89.tar.gz"],
+        sha256 = "87e9ecd2d2e0cb8fa35bf5a93ea6ca3999595ea4f0a4738ed1aac0a34cbd4da9",
+        strip_prefix = "stb-6b5799bae8a1fe3792691ef4b72ae26434c3e799",
+        urls = ["https://github.com/nothings/stb/archive/6b5799bae8a1fe3792691ef4b72ae26434c3e799.tar.gz"],
         build_file = "//repositories:stb.BUILD.bazel",
     )
