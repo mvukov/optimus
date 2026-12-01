@@ -40,9 +40,9 @@ def optimus_repositories():
     maybe(
         http_archive,
         name = "rules_python",
-        sha256 = "690e0141724abb568267e003c7b6d9a54925df40c275a870a4d934161dc9dd53",
-        strip_prefix = "rules_python-0.40.0",
-        url = "https://github.com/bazelbuild/rules_python/archive/refs/tags/0.40.0.tar.gz",
+        sha256 = "3d4b86efe453411f2c72d3ab6c1027c2b4eb3161165f01f9b76f750c77bc1eed",
+        strip_prefix = "rules_python-2.5.2",
+        url = "https://github.com/bazelbuild/rules_python/archive/refs/tags/2.5.2.tar.gz",
     )
 
     maybe(
