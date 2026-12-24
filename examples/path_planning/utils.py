@@ -15,7 +15,7 @@ import numpy
 import PIL.Image
 
 
-def load_obstacle_data(resize_factor: int = 2):
+def load_obstacle_data(resize_factor: int = 1):
   img = PIL.Image.open('external/test_data_csail/file/scsail_corrected.png')
   img = img.convert(mode='L')
   img = PIL.ImageChops.invert(img)
