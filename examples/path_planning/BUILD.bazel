@@ -4,6 +4,8 @@ load("//repositories:cc_defs.bzl", "COPTS")
 load("//repositories:python_extension.bzl", "pybind11_extension")
 load("//third_party/pytest:defs.bzl", "py_pytest_test")
 
+exports_files(["scsail.corrected.png"])
+
 genrule(
     name = "example_primitives",
     outs = ["example_primitives.cc"],
@@ -38,9 +40,10 @@ py_library(
         "utils.py",
     ],
     data = [
-        "@test_data_csail//file",
+        "scsail.corrected.png",
     ],
     deps = [
+        "@rules_python//python/runfiles",
         requirement("numpy"),
         requirement("pillow"),
     ],
@@ -70,7 +73,7 @@ py_binary(
     name = "run_grid_2d_planners",
     srcs = ["run_grid_2d_planners.py"],
     data = [
-        "@test_data_csail//file",
+        "scsail.corrected.png",
     ],
     deps = [
         ":py_path_planning",

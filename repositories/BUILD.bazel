@@ -1,5 +1,1 @@
-exports_files([
-    "cc_defs.bzl",
-    "deps.bzl",
-    "repositories.bzl",
-])
+exports_files(["cc_defs.bzl"])

@@ -15,8 +15,6 @@ def py_pytest_test(name, srcs, deps = [], args = [], **kwargs):
             "-ra",
             "-vv",
         ] + args + ["$(location :%s)" % x for x in srcs],
-        python_version = "PY3",
-        srcs_version = "PY3",
         deps = deps + [
             requirement("coverage"),
             requirement("pytest"),

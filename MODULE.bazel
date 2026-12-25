@@ -1,0 +1,57 @@
+""" Defines the optimus module and its dependencies.
+"""
+
+module(name = "optimus")
+
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "boost.heap", version = "1.93.0")
+bazel_dep(name = "boost.unordered", version = "1.93.0")
+bazel_dep(name = "eigen", version = "5.0.1.bcr.6")
+bazel_dep(name = "google_benchmark", version = "1.10.0")
+bazel_dep(name = "googletest", version = "1.18.0.bcr.1")
+bazel_dep(name = "pybind11_bazel", version = "3.0.3")
+bazel_dep(name = "rules_cc", version = "0.2.31")
+bazel_dep(name = "rules_python", version = "2.5.2")
+bazel_dep(name = "stb", version = "0.0.0-20251026-f1c79c0")
+
+# NOTE: Not available in the Bazel Central Registry. Overrides are applied only
+# in the root module, i.e. modules that depend on optimus must repeat this one.
+bazel_dep(name = "qpoases_embedded", version = "0.2.0")
+archive_override(
+    module_name = "qpoases_embedded",
+    integrity = "sha256-CKejJylYVbC+RgUIUTg+3F/mBTWUUQC/DByVTfTDNLk=",
+    strip_prefix = "qpoases_embedded-0.2.0",
+    urls = ["https://github.com/mvukov/qpoases_embedded/archive/refs/tags/v0.2.0.tar.gz"],
+)
+
+pybind11_configure = use_extension(
+    "@pybind11_bazel//:internal_configure.bzl",
+    "internal_configure_extension",
+)
+use_repo(pybind11_configure, "pybind11")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.defaults(python_version = "3.12")
+python.toolchain(python_version = "3.12")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "optimus_pip_deps",
+    python_version = "3.12",
+    requirements_lock = "//:requirements_lock.txt",
+)
+use_repo(pip, "optimus_pip_deps")
+
+# Development tools.
+
+# NOTE: Not available in the Bazel Central Registry. The patch adds support for
+# Bazel 9, see https://github.com/hedronvision/bazel-compile-commands-extractor/pull/281.
+bazel_dep(name = "hedron_compile_commands", dev_dependency = True)
+archive_override(
+    module_name = "hedron_compile_commands",
+    integrity = "sha256-Gwir/7++ifbb7mpbM3U3kugAT2o283wPchFb7IbmhyQ=",
+    patch_strip = 1,
+    patches = ["//repositories/patches:hedron_bazel_9.patch"],
+    strip_prefix = "bazel-compile-commands-extractor-abb61a688167623088f8768cc9264798df6a9d10",
+    urls = ["https://github.com/hedronvision/bazel-compile-commands-extractor/archive/abb61a688167623088f8768cc9264798df6a9d10.tar.gz"],
+)

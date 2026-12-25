@@ -9,10 +9,10 @@ cc_library(
     visibility = ["//visibility:public"],
     deps = [
         "//optimus:common",
-        "@com_github_mvukov_qpoases_embedded//:qpoases_embedded",
         "@eigen",
+        "@qpoases_embedded",
     ] + select({
-        "//optimus:debug_on": ["@com_github_mvukov_qpoases_embedded//:utils"],
+        "//optimus:debug_on": ["@qpoases_embedded//:utils"],
         "//conditions:default": [],
     }),
 )
@@ -27,7 +27,7 @@ cc_test(
     deps = [
         ":mpc",
         "//optimus/testing:eigen_matchers",
-        "@com_google_googletest//:gtest_main",
         "@eigen",
+        "@googletest//:gtest_main",
     ],
 )

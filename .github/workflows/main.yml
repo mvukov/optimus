@@ -58,8 +58,8 @@ jobs:
         with:
           path: |
             ~/.cache/bazel-repo
-          key: v3-bazel-repo-cache-${{ hashFiles('.bazelversion', 'repositories/**', 'requirements_lock.txt', 'WORKSPACE') }}
-          restore-keys: v3-bazel-repo-cache-
+          key: v4-bazel-repo-cache-${{ hashFiles('.bazelversion', 'repositories/**', 'requirements_lock.txt', 'MODULE.bazel', 'MODULE.bazel.lock') }}
+          restore-keys: v4-bazel-repo-cache-
       - name: bazel test //...
         env:
           # Bazelisk will download bazel to here, ensure it is cached between runs.

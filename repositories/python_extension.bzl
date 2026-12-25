@@ -26,7 +26,7 @@ def py_extension(name, **kwargs):
         copts = ["-fvisibility=hidden", "-fsized-deallocation"] + copts,
         linkopts = ["-fvisibility=hidden"] + linkopts,
         linkshared = linkshared,
-        deps = ["@optimus_python//:python_headers"] + deps,
+        deps = ["@rules_python//python/cc:current_py_cc_headers"] + deps,
         tags = ["manual"],
         **kwargs
     )

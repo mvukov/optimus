@@ -13,10 +13,14 @@
 # limitations under the License.
 import numpy
 import PIL.Image
+import PIL.ImageChops
+import python.runfiles.runfiles
 
 
-def load_obstacle_data(resize_factor: int = 1):
-  img = PIL.Image.open('external/test_data_csail/file/scsail_corrected.png')
+def load_obstacle_data(resize_factor: int = 2):
+  runfiles = python.runfiles.runfiles.Create()
+  img = PIL.Image.open(
+      runfiles.Rlocation('optimus/examples/path_planning/scsail.corrected.png'))
   img = img.convert(mode='L')
   img = PIL.ImageChops.invert(img)
   img = img.resize((img.width * resize_factor, img.height * resize_factor))

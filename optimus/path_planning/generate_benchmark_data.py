@@ -15,6 +15,7 @@ import argparse
 import os
 
 import PIL.Image
+import PIL.ImageChops
 import python.runfiles.runfiles
 
 
@@ -26,7 +27,7 @@ def main():
 
   runfiles = python.runfiles.runfiles.Create()
   img = PIL.Image.open(
-      runfiles.Rlocation('test_data_csail/file/scsail_corrected.png'))
+      runfiles.Rlocation('optimus/examples/path_planning/scsail.corrected.png'))
   img = img.convert(mode='L')
   img = PIL.ImageChops.invert(img)
   resize_factor = 2

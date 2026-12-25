@@ -51,8 +51,8 @@ cc_test(
         ":mhe",
         "//optimus/testing:eigen_matchers",
         "//third_party/openblas",
-        "@com_google_googletest//:gtest_main",
         "@eigen",
+        "@googletest//:gtest_main",
     ],
 )
 
@@ -65,6 +65,6 @@ cc_binary(
     deps = [
         ":mhe",
         "//third_party/openblas",
-        "@com_github_google_benchmark//:benchmark",
+        "@google_benchmark//:benchmark",
     ],
 )

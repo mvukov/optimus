@@ -1,5 +1,4 @@
 /bazel-*
-MODULE.bazel*
 __pycache__
 .clwb
 user.bazelrc

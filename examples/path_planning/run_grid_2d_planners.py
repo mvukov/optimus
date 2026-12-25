@@ -103,8 +103,8 @@ def main():
   obstacle_data = utils.load_obstacle_data()
   original_obstacle_data = numpy.copy(obstacle_data)
 
-  start = [146, 28]
-  goal = [176, 436]
+  start = [127, 28]
+  goal = [146, 436]
 
   env_config = py_path_planning.Grid2DEnvironment.Config()
   env_config.valid_state_threshold = 15
@@ -129,12 +129,12 @@ def main():
   print('\n\nReplanning')
   # Simulate a moving robot: move a robot to a point approx. on the previously
   # found path.
-  new_start = [215, 192]
+  new_start = [185, 192]
 
   # Make the previous path infeasible.
   changed_positions = []
-  for x in range(297, 299):
-    for y in range(408, 428):
+  for x in range(247, 249):
+    for y in range(339, 353):
       obstacle_data[y, x] = 255
       changed_positions.append([x, y])
 

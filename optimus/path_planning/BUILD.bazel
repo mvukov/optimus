@@ -67,14 +67,8 @@ cc_library(
     visibility = ["//visibility:public"],
     deps = [
         "//optimus:common",
-        "@boost//:assert",
-        "@boost//:concept",
-        "@boost//:concept_check",
-        "@boost//:heap",
-        "@boost//:preprocessor",
-        "@boost//:static_assert",
-        "@boost//:type_traits",
-        "@boost//:unordered",
+        "@boost.heap",
+        "@boost.unordered",
         "@eigen",
     ],
 )
@@ -98,7 +92,7 @@ cc_test(
     copts = COPTS,
     deps = [
         ":path_planning",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
 
@@ -129,7 +123,7 @@ py_pytest_test(
 py_binary(
     name = "generate_benchmark_data",
     srcs = ["generate_benchmark_data.py"],
-    data = ["@test_data_csail//file"],
+    data = ["//examples/path_planning:scsail.corrected.png"],
     deps = [
         "@rules_python//python/runfiles",
         requirement("pillow"),
@@ -171,7 +165,7 @@ cc_binary(
     data = [":benchmark_data"],
     deps = [
         ":path_planning",
-        "@com_github_google_benchmark//:benchmark",
+        "@google_benchmark//:benchmark",
         "@stb//:stb_image",
     ],
 )
