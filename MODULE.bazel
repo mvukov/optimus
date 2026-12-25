@@ -9,6 +9,7 @@ bazel_dep(name = "boost.unordered", version = "1.93.0")
 bazel_dep(name = "eigen", version = "5.0.1.bcr.6")
 bazel_dep(name = "google_benchmark", version = "1.10.0")
 bazel_dep(name = "googletest", version = "1.18.0.bcr.1")
+bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "pybind11_bazel", version = "3.0.3")
 bazel_dep(name = "rules_cc", version = "0.2.31")
 bazel_dep(name = "rules_python", version = "2.5.2")
@@ -23,12 +24,6 @@ archive_override(
     strip_prefix = "qpoases_embedded-0.2.0",
     urls = ["https://github.com/mvukov/qpoases_embedded/archive/refs/tags/v0.2.0.tar.gz"],
 )
-
-pybind11_configure = use_extension(
-    "@pybind11_bazel//:internal_configure.bzl",
-    "internal_configure_extension",
-)
-use_repo(pybind11_configure, "pybind11")
 
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 python.defaults(python_version = "3.12")

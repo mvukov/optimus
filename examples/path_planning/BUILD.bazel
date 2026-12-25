@@ -1,7 +1,7 @@
 load("@optimus_pip_deps//:requirements.bzl", "requirement")
+load("@pybind11_bazel//:build_defs.bzl", "pybind_extension")
 load("@rules_python//python:defs.bzl", "py_binary", "py_library")
 load("//repositories:cc_defs.bzl", "COPTS")
-load("//repositories:python_extension.bzl", "pybind11_extension")
 load("//third_party/pytest:defs.bzl", "py_pytest_test")
 
 exports_files(["scsail.corrected.png"])
@@ -19,7 +19,7 @@ genrule(
     tools = ["//optimus/path_planning:primitive_exporter"],
 )
 
-pybind11_extension(
+pybind_extension(
     name = "py_path_planning",
     srcs = [
         "py_grid_2d_planners.cc",
@@ -52,8 +52,8 @@ py_library(
 py_binary(
     name = "run_se2_planners",
     srcs = ["run_se2_planners.py"],
+    data = [":py_path_planning"],
     deps = [
-        ":py_path_planning",
         ":utils",
         requirement("numpy"),
         requirement("plotly"),
@@ -74,9 +74,9 @@ py_binary(
     srcs = ["run_grid_2d_planners.py"],
     data = [
         "scsail.corrected.png",
+        ":py_path_planning",
     ],
     deps = [
-        ":py_path_planning",
         ":utils",
         requirement("numpy"),
         requirement("plotly"),
