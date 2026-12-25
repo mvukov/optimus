@@ -1,0 +1,25 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=/home/${localEnv:USER}/dev/tmp/optimus_cache,target=/home/vscode/.cache,type=bind,consistency=cached"
+  ],
+  "overrideCommand": false,
+  "remoteEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.cache/.claude",
+    "GH_CONFIG_DIR": "/home/vscode/.cache/gh"
+  },
+  "remoteUser": "vscode",
+  "runArgs": [
+    "--init"
+  ]
+}
