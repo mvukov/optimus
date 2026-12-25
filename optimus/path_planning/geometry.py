@@ -11,7 +11,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+from collections.abc import Sequence
+
 import numpy
+
+
+def cross_2d(a: Sequence[float], b: Sequence[float]) -> float:
+  """Computes the z-component of the cross product of two 2D vectors."""
+  return a[0] * b[1] - a[1] * b[0]
 
 
 def to_rotation_matrix(angle: float) -> numpy.ndarray:

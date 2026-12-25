@@ -1,7 +1,6 @@
 casadi
-coverage
 numpy
 pillow
 plotly
 pytest
-pytest-cov
+pytest-bazel

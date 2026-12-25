@@ -1,6 +1,8 @@
 """ Defines py_env macro.
 """
 
+load("@rules_python//python:py_info.bzl", "PyInfo")
+
 PyImportsAspectInfo = provider(
     "Provides imports",
     fields = [

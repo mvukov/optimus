@@ -35,8 +35,14 @@ jobs:
   test:
     name: Run tests
     runs-on: ubuntu-26.04
+    container:
+      # Keep in sync with the base image in .devcontainer/ubuntu_24_04_x86/Dockerfile.
+      image: mvukov/bazel-builder:commit-6011b9ded2b43b5bdc4122b3f78371c852e367f1
 
     steps:
+      # Runtime dependency of the prebuilt library in third_party/openblas.
+      - name: Install libgfortran
+        run: apt-get update && apt-get install -y --no-install-recommends libgfortran5
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v7
         with:
@@ -58,12 +64,12 @@ jobs:
         with:
           path: |
             ~/.cache/bazel-repo
-          key: v3-bazel-repo-cache-${{ hashFiles('.bazelversion', 'repositories/**', 'requirements_lock.txt', 'WORKSPACE') }}
-          restore-keys: v3-bazel-repo-cache-
+          key: v5-bazel-repo-cache-${{ hashFiles('.bazelversion', 'repositories/**', 'requirements_lock.txt', 'MODULE.bazel', 'MODULE.bazel.lock') }}
+          restore-keys: v5-bazel-repo-cache-
       - name: bazel test //...
         env:
           # Bazelisk will download bazel to here, ensure it is cached between runs.
-          XDG_CACHE_HOME: /home/runner/.cache/bazel-repo
+          XDG_CACHE_HOME: /github/home/.cache/bazel-repo
         working-directory: ${{ matrix.folder }}
         run: |
           bazel --bazelrc=$GITHUB_WORKSPACE/.github/workflows/ci.bazelrc --bazelrc=.bazelrc \

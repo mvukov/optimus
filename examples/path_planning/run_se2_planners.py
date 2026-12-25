@@ -94,8 +94,8 @@ def main():
   env_config = py_path_planning.SE2Environment.Config()
   env_config.valid_state_threshold = 15
 
-  start = Pose2D(146, 28, numpy.pi / 2)
-  goal = Pose2D(176, 436, numpy.pi / 2)
+  start = Pose2D(127, 28, numpy.pi / 2)
+  goal = Pose2D(146, 436, numpy.pi / 2)
 
   print('Planning')
   astar_planner = py_path_planning.ExampleAStarSE2Planner(env_config)
@@ -109,12 +109,12 @@ def main():
   print('\n\nReplanning')
   # Simulate a moving robot: move a robot to a point approx. on the previously
   # found path.
-  new_start = Pose2D(215, 192, numpy.pi / 4)
+  new_start = Pose2D(185, 192, numpy.pi / 4)
 
   # Add an additional obstacle.
   changed_positions = []
-  for x in range(295, 305):
-    for y in range(408, 418):
+  for x in range(235, 245):
+    for y in range(405, 415):
       obstacle_data[y, x] = 255
       changed_positions.append([x, y])
 

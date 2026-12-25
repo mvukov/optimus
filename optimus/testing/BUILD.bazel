@@ -5,7 +5,7 @@ cc_library(
     hdrs = ["eigen_matchers.h"],
     visibility = ["//visibility:public"],
     deps = [
-        "@com_google_googletest//:gtest_main",
         "@eigen",
+        "@googletest//:gtest_main",
     ],
 )

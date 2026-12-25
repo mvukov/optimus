@@ -13,6 +13,7 @@ bool_flag(
 config_setting(
     name = "debug_on",
     flag_values = {":debug": "True"},
+    visibility = ["//visibility:public"],
 )
 
 cc_library(

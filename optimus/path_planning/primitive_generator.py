@@ -383,7 +383,7 @@ def generate_primitive(
 
   start_dir = [numpy.cos(theta_start), numpy.sin(theta_start)]
   end_dir = [numpy.cos(theta_end), numpy.sin(theta_end)]
-  start_dir_cross_end_dir = numpy.cross(start_dir, end_dir)
+  start_dir_cross_end_dir = geometry.cross_2d(start_dir, end_dir)
   # TODO(mvukov) min_coord_inf_norm produces a bit different results.
   # To be further evaluated.
   min_coord_inf_norm = max(min_radius_grid - 1, 1)
@@ -398,9 +398,9 @@ def generate_primitive(
       if numpy.linalg.norm([x, y], ord=numpy.inf) < min_coord_inf_norm:
         continue
       xy_dir = [x, y]
-      if numpy.isclose(numpy.cross(start_dir, xy_dir), 0):
+      if numpy.isclose(geometry.cross_2d(start_dir, xy_dir), 0):
         continue
-      if numpy.cross(start_dir, xy_dir) * start_dir_cross_end_dir < 0:
+      if geometry.cross_2d(start_dir, xy_dir) * start_dir_cross_end_dir < 0:
         continue
       if numpy.dot(end_dir, xy_dir) < -EPS:
         continue

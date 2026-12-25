@@ -1,5 +1,4 @@
 exports_files([
     "cc_defs.bzl",
-    "deps.bzl",
-    "repositories.bzl",
+    "py_defs.bzl",
 ])

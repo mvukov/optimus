@@ -4,7 +4,7 @@
 # Debug where options came from
 build --announce_rc
 # This directory is configured in GitHub actions to be persisted between runs.
-build --repository_cache=/home/runner/.cache/bazel-repo
+build --repository_cache=/github/home/.cache/bazel-repo
 
 # Set up remote cache.
 build --bes_results_url=https://app.buildbuddy.io/invocation/
@@ -12,7 +12,7 @@ build --bes_backend=grpcs://remote.buildbuddy.io
 build --remote_cache=grpcs://remote.buildbuddy.io
 build --remote_timeout=3600
 build --remote_download_toplevel
-build --experimental_remote_cache_compression
+build --remote_cache_compression
 
 # Don't rely on test logs being easily accessible from the test runner,
 # though it makes the log noisier.
