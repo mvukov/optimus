@@ -1,1 +1,4 @@
-exports_files(["cc_defs.bzl"])
+exports_files([
+    "cc_defs.bzl",
+    "py_defs.bzl",
+])

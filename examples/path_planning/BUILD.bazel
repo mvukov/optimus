@@ -2,7 +2,7 @@ load("@optimus_pip_deps//:requirements.bzl", "requirement")
 load("@pybind11_bazel//:build_defs.bzl", "pybind_extension")
 load("@rules_python//python:defs.bzl", "py_binary", "py_library")
 load("//repositories:cc_defs.bzl", "COPTS")
-load("//third_party/pytest:defs.bzl", "py_pytest_test")
+load("//repositories:py_defs.bzl", "pytest_test")
 
 exports_files(["scsail.corrected.png"])
 
@@ -83,8 +83,9 @@ py_binary(
     ],
 )
 
-py_pytest_test(
+pytest_test(
     name = "tests",
+    size = "medium",
     srcs = ["tests.py"],
     deps = [
         ":run_grid_2d_planners",

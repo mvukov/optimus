@@ -5,7 +5,7 @@ load("@optimus_pip_deps//:requirements.bzl", "requirement")
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
 load("@rules_python//python:defs.bzl", "py_binary", "py_library")
 load("//repositories:cc_defs.bzl", "COPTS")
-load("//third_party/pytest:defs.bzl", "py_pytest_test")
+load("//repositories:py_defs.bzl", "pytest_test")
 
 py_library(
     name = "primitive_generator",
@@ -109,7 +109,7 @@ genrule(
     tools = [":primitive_exporter"],
 )
 
-py_pytest_test(
+pytest_test(
     name = "primitive_generator_tests",
     size = "small",
     srcs = [
